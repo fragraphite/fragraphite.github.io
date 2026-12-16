@@ -34,7 +34,7 @@
     .btn {
       display: inline-block; padding: 11px 20px; border-radius: 8px;
       font-weight: 700; text-decoration: none; font-size: 0.92rem; cursor: pointer;
-      border: none; margin-right: 10px;
+      border: none; margin-right: 10px; margin-bottom: 8px;
     }
     .btn-blue { background: #38bdf8; color: #081018; }
     .btn-dark { background: #161b24; color: #f3f4f6; border: 1px solid #283040; }
@@ -70,6 +70,23 @@
     }
     .contact h2 { margin-bottom: 8px; }
     .contact p { color: #9ca3af; margin-bottom: 20px; }
+    .contact-links {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 24px;
+    }
+    .inquiry-box {
+      max-width: 520px; margin: 0 auto; text-align: left;
+      background: #0d0f14; border: 1px solid #262d3d; border-radius: 12px; padding: 18px;
+    }
+    .inquiry-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;
+    }
+    .inquiry-box input, .inquiry-box select, .inquiry-box textarea {
+      padding: 10px 12px; border-radius: 8px; border: 1px solid #262d3d;
+      background: #151922; color: #fff; font-size: 0.88rem; font-family: inherit;
+    }
+    .inquiry-box textarea {
+      width: 100%; margin-bottom: 10px; resize: vertical;
+    }
     footer { text-align: center; padding: 24px 0; color: #6b7280; font-size: 0.85rem; }
   </style>
 </head>
@@ -106,14 +123,14 @@
           <span class="tag">Live on APKPure</span>
           <h3>Published Android App</h3>
           <p>A real Android app built from scratch and published publicly on APKPure.</p>
-          <a class="btn btn-blue" href="https://apkpure.com/fluent-prep/com.example.fluentprep" target="_blank">View on APKPure</a>
+          <a class="btn btn-blue" href="https://apkpure.com/fluent-prep/com.example.fluentprep" target="_blank" rel="noopener">View on APKPure</a>
         </div>
 
         <div class="card" data-type="web">
           <span class="tag">Website</span>
           <h3>Safa Café — Ordering & Menu UI</h3>
           <p>Interactive cafe storefront, cart drawer, and order management interface built for Safa Café (B-17, Islamabad).</p>
-          <a class="btn btn-blue" href="https://fragraphite.github.io/safa-cafe/">View Live Demo</a>
+          <a class="btn btn-blue" href="https://fragraphite.github.io/safa-cafe/" target="_blank" rel="noopener">View Live Demo</a>
         </div>
 
         <div class="card" data-type="web">
@@ -126,16 +143,41 @@
     </section>
 
     <section id="contact" class="contact">
-      <h2>Want a website or app?</h2>
-      <p>Message me on Instagram or copy my handle below.</p>
-      <a class="btn btn-blue" href="https://instagram.com/fragraphite" target="_blank">Instagram DM</a>
-      <button class="btn btn-dark" id="copyBtn" onclick="copyHandle()">Copy @fragraphite</button>
+      <h2>Have a project in mind? Let's talk.</h2>
+      <p>Reach out via email, WhatsApp, or Instagram—or build a quick inquiry below.</p>
+
+      <div class="contact-links">
+        <a class="btn btn-blue" href="mailto:fragraphite.dev@gmail.com?subject=Project%20Inquiry%20for%20Fragraphite">Email Me</a>
+        <button type="button" class="btn btn-dark" onclick="copyContact('fragraphite.dev@gmail.com', this)">Copy Email</button>
+        <a class="btn btn-dark" href="https://wa.me/923000000000?text=Hi%20Fragraphite!%20I%20want%20to%20discuss%20a%20website%20or%20app." target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-dark" href="https://instagram.com/fragraphite" target="_blank" rel="noopener">Instagram</a>
+        <a class="btn btn-dark" href="https://github.com/fragraphite" target="_blank" rel="noopener">GitHub</a>
+      </div>
+
+      <div class="inquiry-box">
+        <div class="inquiry-row">
+          <input id="inqName" type="text" placeholder="Your name" />
+          <select id="inqType">
+            <option value="Custom Website">Custom Website</option>
+            <option value="Android App">Android App</option>
+            <option value="Website Redesign / Fix">Website Redesign / Fix</option>
+          </select>
+        </div>
+        <textarea id="inqMsg" rows="2" placeholder="Briefly describe what you want built and your timeline..."></textarea>
+        <div>
+          <button type="button" class="btn btn-blue" onclick="sendInquiry('email')">Send via Email</button>
+          <button type="button" class="btn btn-dark" onclick="sendInquiry('whatsapp')">Send via WhatsApp</button>
+        </div>
+      </div>
     </section>
 
     <footer>© 2026 Fragraphite</footer>
   </div>
 
   <script>
+    const CONTACT_EMAIL = 'fragraphite@gmail.com';
+    const CONTACT_WHATSAPP = '923140523346';
+
     function filter(type, btn) {
       document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
@@ -143,11 +185,25 @@
         c.classList.toggle('hide', type !== 'all' && c.dataset.type !== type);
       });
     }
-    function copyHandle() {
-      navigator.clipboard.writeText('@fragraphite');
-      const btn = document.getElementById('copyBtn');
-      btn.textContent = 'Copied @fragraphite!';
-      setTimeout(() => btn.textContent = 'Copy @fragraphite', 2000);
+
+    function copyContact(val, btn) {
+      navigator.clipboard.writeText(val);
+      const oldText = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = oldText; }, 2000);
+    }
+
+    function sendInquiry(channel) {
+      const name = document.getElementById('inqName').value.trim() || 'A client';
+      const type = document.getElementById('inqType').value;
+      const msg = document.getElementById('inqMsg').value.trim() || 'I would like a quote for this project.';
+      const text = `Hi Fragraphite, I'm ${name}. Inquiry type: ${type}. Details: ${msg}`;
+
+      if (channel === 'whatsapp') {
+        window.open(`https://wa.me/${CONTACT_WHATSAPP}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+      } else {
+        window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(type + ' Inquiry from ' + name)}&body=${encodeURIComponent(text)}`;
+      }
     }
   </script>
 </body>
