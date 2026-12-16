@@ -3,65 +3,274 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fragraphite — Web & App Developer</title>
+  <title>Fragraphite — Web & App Development Studio</title>
   <style>
+    :root {
+      --bg: #0d0f14;
+      --surface: #151922;
+      --surface-hover: #1c222e;
+      --border: #262d3d;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.18);
+      --emerald: #10b981;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background-color: #141419;
-      color: #f4f4f6;
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 48px 20px;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.08), transparent 55%);
+      color: var(--text);
       line-height: 1.6;
+      overflow-x: hidden;
     }
-    h1 { font-size: 2.2rem; margin-bottom: 6px; }
-    .tagline { color: #9ca3af; margin-bottom: 32px; }
-    h2 { border-bottom: 1px solid #2a2a35; padding-bottom: 8px; margin-top: 36px; }
-    .card {
-      background: #1e1e26;
-      padding: 18px 20px;
-      border-radius: 10px;
-      margin-bottom: 16px;
+
+    /* Navbar */
+    nav {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 22px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
     }
-    .card h3 { margin: 0 0 6px 0; }
-    .btn {
-      display: inline-block;
-      margin-top: 10px;
-      padding: 8px 14px;
-      background: #3b82f6;
-      color: #fff;
+    .logo {
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 12px var(--accent);
+    }
+    .nav-links { display: flex; gap: 20px; align-items: center; }
+    .nav-links a {
+      color: var(--muted);
       text-decoration: none;
-      border-radius: 6px;
-      font-size: 0.9rem;
-      font-weight: 600;
+      font-size: 0.92rem;
+      transition: color 0.2s;
     }
-  </style>
-</head>
-<body>
+    .nav-links a:hover { color: var(--text); }
 
-  <h1>Fragraphite</h1>
-  <p class="tagline">Custom Websites & Android Apps — Clean, Fast & Built from Scratch.</p>
+    /* Container */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
 
-  <h2>Featured Work</h2>
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      text-align: left;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #6ee7b7;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .pulse {
+      width: 8px;
+      height: 8px;
+      background: var(--emerald);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
 
-  <div class="card">
-    <h3>My Android App (Live on APKPure)</h3>
-    <p>A published Android application built and released on APKPure.</p>
-    <a class="btn" href="PASTE_YOUR_APKPURE_LINK_HERE" target="_blank">View on APKPure</a>
-  </div>
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+    h1 span {
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin-bottom: 30px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #081018;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px var(--accent-glow);
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: background 0.2s, border-color 0.2s;
+      cursor: pointer;
+    }
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: #3b465e;
+    }
 
-  <div class="card">
-    <h3>Website Project #1</h3>
-    <p>Short 1-sentence description of what this website does.</p>
-  </div>
+    /* Section Header & Filter Tabs */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin: 40px 0 24px;
+    }
+    .section-header h2 {
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+    .filters {
+      display: flex;
+      gap: 8px;
+      background: var(--surface);
+      padding: 5px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .filter-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active {
+      background: var(--accent);
+      color: #081018;
+    }
 
-  <div class="card">
-    <h3>Website Project #2</h3>
-    <p>Short 1-sentence description of what this website does.</p>
-  </div>
-
-  <h2>Contact</h2>
-  <p>Looking for a custom website or app? Reach out on Instagram: <strong>@fragraphite</strong></p>
-
-</body>
-</html>
+    /* Project Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-bottom: 64px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+    .card.hidden { display: none; }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+    }
+    .tag.live {
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+    }
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-bottom: 18px;
+    }
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+    .tech-pill {
+      font-size: 0.76rem;
+      background: #0d0f14;
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      padding: 3px 9px;
+      border-radius: 5px;
+    }
+    .card-actions {
+      display: flex;
+      gap: 10px;
+    }
+    .card-btn {
+      flex: 1;
+      text-align: center;
+      padding: 9px 12px;
+      border-radius: 7px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: 0.2s;
+    }
