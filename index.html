@@ -5,6 +5,57 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fragraphite — Web & App Studio</title>
   <style>
+    .projects-slider-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.slider-btn {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #141820;
+  color: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.slider-btn:hover {
+  border-color: #22b8f0;
+}
+
+.projects-track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 8px;
+  scrollbar-width: none;
+}
+
+.projects-track::-webkit-scrollbar {
+  display: none;
+}
+
+.projects-track .card {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 640px) {
+  .projects-track .card {
+    flex: 0 0 calc(50% - 10px);
+  }
+}
+
+@media (min-width: 960px) {
+  .projects-track .card {
+    flex: 0 0 calc(33.333% - 13.34px);
+  }
+}
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: system-ui, -apple-system, sans-serif;
@@ -118,35 +169,42 @@
         </div>
       </div>
 
-      <div class="grid">
-        <div class="card" data-type="app">
-          <span class="tag">Live on APKPure</span>
-          <h3>Published Android App</h3>
-          <p>A real Android app built from scratch and published publicly on APKPure.</p>
-          <a class="btn btn-blue" href="https://apkpure.com/fluent-prep/com.example.fluentprep" target="_blank" rel="noopener">View on APKPure</a>
-        </div>
+     <div class="projects-slider-wrap">
+  <div class="projects-slider-controls">
+    <button type="button" class="slider-btn" onclick="slideProjects(-1)" aria-label="Previous projects">← Prev</button>
+    <button type="button" class="slider-btn" onclick="slideProjects(1)" aria-label="Next projects">Next →</button>
+  </div>
 
-        <div class="card" data-type="web">
-          <span class="tag">Website</span>
-          <h3>Fluent Feast — Ordering & Menu UI</h3>
-          <p>Interactive restaurant storefront, cart drawer, and order management interface built for Fluent Feast (B-17, Islamabad).</p>
-          <a class="btn btn-blue" href="https://fragraphite.github.io/fluent-feast/" target="_blank" rel="noopener">View Live Demo</a>
-        </div>
+  <div class="projects-track" id="projectsTrack">
+    <div class="card" data-type="app">
+      <span class="tag">Live on APKPure</span>
+      <h3>Published Android App</h3>
+      <p>A real Android app built from scratch and published publicly on APKPure.</p>
+      <a class="btn btn-blue" href="https://apkpure.com/fluent-prep/com.example.fluentprep" target="_blank" rel="noopener">View on APKPure</a>
+    </div>
 
-        <div class="card" data-type="web">
-          <span class="tag">Website</span>
-          <h3>FLUENTÉ</h3>
-          <p>Dark gothic streetwear storefront by FLUENTÉ, featuring hoodies, sweatshirts, jackets, trousers, and jeans with a persistent shopping bag, wishlist, and simulated checkout.</p>
-          <a class="btn btn-blue" href="https://fragraphite.github.io/fluente/" target="_blank" rel="noopener">View Live Demo</a>
-        </div>
+    <div class="card" data-type="web">
+      <span class="tag">Website</span>
+      <h3>Fluent Feast — Ordering & Menu UI</h3>
+      <p>Interactive restaurant storefront, cart drawer, and order management interface built for Fluent Feast (B-17, Islamabad).</p>
+      <a class="btn btn-blue" href="https://fragraphite.github.io/fluent-feast/" target="_blank" rel="noopener">View Live Demo</a>
+    </div>
 
-         <div class="card" data-type="web">
-          <span class="tag">Website</span>
-          <h3>FLUENTRA</h3>
-          <p>Handcrafted rugs and carpets woven to bring warmth, character, and quiet luxury to every room.</p>
-          <a class="btn btn-blue" href="https://fragraphite.github.io/fluentra/" target="_blank" rel="noopener">View Live Demo</a>
-        </div>
-      </div>
+    <div class="card" data-type="web">
+      <span class="tag">Website</span>
+      <h3>FLUENTÉ</h3>
+      <p>Dark gothic streetwear storefront by FLUENTÉ, featuring hoodies, sweatshirts, jackets, trousers, and jeans with a persistent shopping bag, wishlist, and simulated checkout.</p>
+      <a class="btn btn-blue" href="https://fragraphite.github.io/fluente/" target="_blank" rel="noopener">View Live Demo</a>
+    </div>
+
+    <div class="card" data-type="web">
+      <span class="tag">Website</span>
+      <h3>FLUENTRA</h3>
+      <p>Handcrafted rugs and carpets woven to bring warmth, character, and quiet luxury to every room.</p>
+      <a class="btn btn-blue" href="https://fragraphite.github.io/fluentra/" target="_blank" rel="noopener">View Live Demo</a>
+    </div>
+  </div>
+</div>
     </section>
 
     <section id="contact" class="contact">
@@ -212,6 +270,13 @@
         window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(type + ' Inquiry from ' + name)}&body=${encodeURIComponent(text)}`;
       }
     }
+    function slideProjects(direction) {
+    const track = document.getElementById('projectsTrack');
+    if (!track) return;
+    const visibleCard = track.querySelector('.card:not([style*="display: none"])') || track.querySelector('.card');
+    const step = visibleCard ? visibleCard.getBoundingClientRect().width + 20 : 340;
+    track.scrollBy({ left: direction * step, behavior: 'smooth' });
+  }
   </script>
 </body>
 </html>
