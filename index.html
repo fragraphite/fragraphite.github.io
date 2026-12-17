@@ -34,7 +34,7 @@
     .btn {
       display: inline-block; padding: 11px 20px; border-radius: 8px;
       font-weight: 700; text-decoration: none; font-size: 0.92rem; cursor: pointer;
-      border: none; margin-right: 10px; margin-bottom: 8px;
+      border: none; margin-right: 10px; margin-bottom: 8px; width: fit-content;
     }
     .btn-blue { background: #38bdf8; color: #081018; }
     .btn-dark { background: #161b24; color: #f3f4f6; border: 1px solid #283040; }
@@ -83,8 +83,8 @@
       background: #141b26;
       color: #38bdf8;
     }
-    .slider-arrow-prev { left: 12px; }
-    .slider-arrow-next { right: 12px; }
+    .slider-arrow-prev { left: 10px; }
+    .slider-arrow-next { right: 10px; }
     .slider-arrow-prev svg { transform: rotate(180deg); }
 
     @media (hover: none) {
@@ -97,6 +97,7 @@
 
     .projects-track {
       display: flex;
+      align-items: stretch;
       gap: 20px;
       overflow-x: auto;
       scroll-behavior: smooth;
@@ -109,16 +110,19 @@
     }
     .projects-track .card {
       flex: 0 0 100%;
+      min-width: 0;
       scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
     }
     @media (min-width: 640px) {
       .projects-track .card {
-        flex: 0 0 calc(50% - 10px);
+        flex: 0 0 calc((100% - 20px) / 2);
       }
     }
-    @media (min-width: 960px) {
+    @media (min-width: 900px) {
       .projects-track .card {
-        flex: 0 0 calc(33.333% - 13.34px);
+        flex: 0 0 calc((100% - 40px) / 3);
       }
     }
 
@@ -131,10 +135,10 @@
     .tag {
       font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
       color: #38bdf8; background: rgba(56,189,248,0.12);
-      padding: 3px 8px; border-radius: 5px; display: inline-block; margin-bottom: 10px;
+      padding: 3px 8px; border-radius: 5px; display: inline-block; width: fit-content; margin-bottom: 10px;
     }
     .card h3 { margin-bottom: 8px; font-size: 1.15rem; }
-    .card p { color: #9ca3af; font-size: 0.9rem; margin-bottom: 16px; }
+    .card p { color: #9ca3af; font-size: 0.9rem; margin-bottom: 18px; flex: 1; }
     .contact {
       background: #151922; border: 1px solid #262d3d; border-radius: 14px;
       padding: 32px 24px; text-align: center; margin-bottom: 48px;
@@ -152,11 +156,11 @@
       display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;
     }
     .inquiry-box input, .inquiry-box select, .inquiry-box textarea {
-      padding: 10px 12px; border-radius: 8px; border: 1px solid #262d3d;
+      width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #262d3d;
       background: #151922; color: #fff; font-size: 0.88rem; font-family: inherit;
     }
     .inquiry-box textarea {
-      width: 100%; margin-bottom: 10px; resize: vertical;
+      margin-bottom: 10px; resize: vertical;
     }
     footer { text-align: center; padding: 24px 0; color: #6b7280; font-size: 0.85rem; }
   </style>
@@ -223,4 +227,9 @@
           <div class="card" data-type="web">
             <span class="tag">Website</span>
             <h3>Fluent Feast — Ordering & Menu UI</h3>
-            <p>Interactive restaurant storefront,
+            <p>Interactive restaurant storefront, cart drawer, and order management interface built for Fluent Feast (B-17, Islamabad).</p>
+            <a class="btn btn-blue" href="https://fragraphite.github.io/fluent-feast/" target="_blank" rel="noopener">View Live Demo</a>
+          </div>
+
+          <div class="card" data-type="web">
+            <span class="tag">Website</span>
